@@ -1,0 +1,81 @@
+<html>
+<head>
+	<title>Multi-step form</title>
+	<style>
+		form {
+			width: 50%;
+			margin: 40px auto;
+			padding: 20px;
+			border: 1px solid #ccc;
+			border-radius: 10px;
+			box-shadow: 0 0 10px rgba(0,0,0,0.1);
+		}
+		.step {
+			display: none;
+		}
+		.step.active {
+			display: block;
+		}
+		.button {
+			background-color: #4CAF50;
+			color: #fff;
+			padding: 10px 20px;
+			border: none;
+			border-radius: 5px;
+			cursor: pointer;
+		}
+		.button:hover {
+			background-color: #3e8e41;
+		}
+	</style>
+</head>
+<body>
+	<form>
+		<div class="step active">
+			<h2>Step 1: Personal Details</h2>
+			<label for="name">Name:</label>
+			<input type="text" id="name" name="name" required>
+			<label for="email">Email:</label>
+			<input type="email" id="email" name="email" required>
+			<button class="button" onclick="showNextStep(event, 'step2')">Next</button>
+		</div>
+		<div class="step" id="step2">
+			<h2>Step 2: Address</h2>
+			<label for="address">Address:</label>
+			<input type="text" id="address" name="address" required>
+			<label for="city">City:</label>
+			<input type="text" id="city" name="city" required>
+			<button class="button" onclick="showPreviousStep(event, 'step1')">Previous</button>
+			<button class="button" onclick="showNextStep(event, 'step3')">Next</button>
+		</div>
+		<div class="step" id="step3">
+			<h2>Step 3: Contact Details</h2>
+			<label for="phone">Phone:</label>
+			<input type="tel" id="phone" name="phone" required>
+			<label for="website">Website:</label>
+			<input type="url" id="website" name="website" required>
+			<button class="button" onclick="showPreviousStep(event, 'step2')">Previous</button>
+			<button class="button" onclick="submitForm()">Submit</button>
+		</div>
+	</form>
+	<script>
+		function showNextStep(event, stepId) {
+			event.preventDefault();
+			var currentStep = document.querySelector('.step.active');
+			currentStep.classList.remove('active');
+			var nextStep = document.getElementById(stepId);
+			nextStep.classList.add('active');
+		}
+		function showPreviousStep(event, stepId) {
+			event.preventDefault();
+			var currentStep = document.querySelector('.step.active');
+			currentStep.classList.remove('active');
+			var previousStep = document.getElementById(stepId);
+			previousStep.classList.add('active');
+		}
+		function submitForm() {
+			alert('Form submitted successfully!');
+		}
+	</script>
+</body>
+</html>
